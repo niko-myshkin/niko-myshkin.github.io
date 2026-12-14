@@ -1,60 +1,65 @@
-.layout { display: grid; grid-template-columns: var(--layout-columns); gap: var(--layout-column-gap); width: 100%; max-width: var(--layout-max-width); min-height: 100vh; margin: 0 auto; padding: 0 var(--layout-page-gutter); }
-.profile { position: sticky; top: var(--profile-sticky-top, 0px); align-self: start; display: flex; min-height: 100vh; flex-direction: column; padding: var(--space-8) 0 var(--space-8); }
-.profile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); }
-.profile-identity { position: relative; width: max-content; min-width: 0; padding-top: var(--avatar-height); }
+.layout { display: block; width: 100%; max-width: var(--layout-home-width); min-height: 100vh; margin: 0 auto; padding: 0 var(--layout-page-gutter); }
+
+.profile { position: relative; display: flex; min-height: 100svh; flex-direction: column; justify-content: center; padding: var(--space-30) 0 var(--space-4); }
+.profile-nav { position: absolute; top: var(--space-4); right: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2) var(--space-6); }
+.profile-nav .ds-link { color: var(--color-text-muted); }
+.profile-nav .ds-link:hover, .profile-nav .ds-link:focus-visible { color: var(--color-text-primary); }
+.profile-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); }
+.profile-top { position: absolute; top: var(--space-2); left: 0; display: flex; align-items: flex-end; justify-content: flex-start; gap: var(--space-6); }
+.profile-identity { position: relative; width: max-content; min-width: 0; }
 .monogram { position: relative; display: block; width: var(--avatar-width); height: var(--avatar-height); overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 36%, #000c 54%, transparent 78%); mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 36%, #000c 54%, transparent 78%); text-decoration: none; }
 .avatar { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; }
 .monogram--halo { -webkit-mask-image: none; mask-image: none; }
 .monogram--halo .avatar { object-fit: contain; }
-.profile-identity .monogram { position: absolute; top: 0; left: 50%; translate: -50% 0; }
 .profile-name, .project-meta h2 { max-width: var(--content-heading-max-width); font-size: var(--font-size-card-title); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); }
 .profile-name { width: max-content; margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-profile-name); line-height: var(--line-height-button); }
-.profile-copy { margin-top: var(--space-20); }
 h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-text-primary); font-size: var(--font-size-display); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-tight); }
 .intro { max-width: var(--content-intro-max-width); margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); font-weight: var(--font-weight-regular); line-height: var(--line-height-body); }
-.profile-copy .intro { margin-top: var(--space-4); }
-.contact { margin-top: var(--space-12); }
+.profile h1 { max-width: var(--content-lead-max-width); margin: 0; color: var(--color-text-primary); font-size: var(--font-size-card-title); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); }
 .profile-footer { width: 100%; margin-top: auto; padding-top: var(--space-8); }
-/* Low desktop screens (e.g. 1366x768 laptops with browser chrome): tighter gaps keep
-   "Get in touch" on the first screen. If it still does not fit, script.js sets
-   --profile-sticky-top so the column scrolls until its bottom is visible, then sticks. */
-@media (min-width: 781px) and (max-height: 720px) {
-  .profile { padding-block: var(--space-6); }
-  .profile-copy { margin-top: var(--space-8); }
-  .contact { margin-top: var(--space-6); }
-}
 .profile-footer-links { display: grid; width: 100%; grid-template-columns: repeat(6, max-content); justify-content: space-between; }
 
-.work { min-width: 0; padding: var(--space-8) 0 var(--feed-end-space, var(--space-8)); } /* --feed-end-space: script.js, just enough for the last card to settle at the top */
+.work { min-width: 0; padding: 0 0 var(--feed-end-space, var(--space-8)); } /* --feed-end-space: script.js, just enough for the last card to settle at the top */
 .project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--project-stack-gap); }
 .project { min-width: 0; width: 100%; scroll-margin-top: var(--space-8); }
-.project-art { position: relative; display: grid; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; place-items: center; border-radius: var(--radius-screen); user-select: none; }
-.project:first-child .project-art:not(.project-art--wide) { height: var(--project-art-height); }
-.project-art--wide { aspect-ratio: 16 / 9; }
+.project-art { position: relative; display: grid; width: 100%; overflow: hidden; place-items: center; border-radius: var(--radius-screen); user-select: none; }
 .project[data-case-url] .project-art { cursor: pointer; }
-.project-cover { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.project-cover { display: block; width: 100%; height: auto; }
 /* A motion cover (Atlas): the reel over the photo, faded in while the pointer is on the card. */
-.project-cover-motion { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
+.project-cover-motion { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
 .project-art.is-playing .project-cover-motion { opacity: 1; }
 /* Its reel bar: shows where the loop is, and drags to scrub (the bar's own area does not open the case). */
-.project-reel { position: absolute; right: var(--project-reel-inset); bottom: 0; left: var(--project-reel-inset); display: flex; height: var(--project-reel-hit); align-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
-.project-art.is-playing .project-reel { opacity: 1; pointer-events: auto; }
+.project-reel { z-index: 2; position: absolute; right: var(--project-reel-inset); bottom: 0; left: calc(var(--project-reel-inset) + var(--project-reel-toggle) + var(--space-2)); display: flex; height: var(--project-reel-hit); align-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
+.project-art.is-playing .project-reel, .project-art.is-playing .project-reel-toggle { opacity: 1; pointer-events: auto; }
+/* Play/pause left of the bar (14.12): same white as the fill, shows the action, not the state. */
+.project-reel-toggle { z-index: 2; position: absolute; bottom: 0; left: var(--project-reel-inset); display: grid; width: var(--project-reel-toggle); height: var(--project-reel-hit); padding: 0; place-items: center; border: 0; background: none; color: var(--color-on-media); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
+.project-reel-toggle svg { width: 16px; height: 16px; }
+/* Shade under the bar and toggle (14.12): fades in with them, so a light frame does not swallow the white controls. */
+.project-art::after { z-index: 1; position: absolute; right: 0; bottom: 0; left: 0; height: var(--project-reel-scrim); background: linear-gradient(to top, var(--color-on-media-scrim), transparent); content: ""; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
+.project-art.is-playing::after { opacity: 1; }
+.project-reel-toggle .icon-play, .project-art.is-paused .project-reel-toggle .icon-pause { display: none; }
+.project-art.is-paused .project-reel-toggle .icon-play { display: block; }
 .project-reel::before, .project-reel-fill { height: var(--project-reel-bar); border-radius: var(--radius-pill); transition: height var(--duration-normal) var(--ease-standard); }
 .project-reel::before { position: absolute; right: 0; left: 0; background: var(--color-on-media-track); content: ""; }
 .project-reel-fill { position: relative; width: calc(var(--reel-progress, 0) * 100%); min-width: var(--project-reel-bar); background: var(--color-on-media); }   /* width, not scaleX: a scale flattens the round end */
 .project-reel:hover::before, .project-reel:hover .project-reel-fill, .project-reel.is-scrubbing::before, .project-reel.is-scrubbing .project-reel-fill { height: var(--project-reel-bar-active); }
-@media (prefers-reduced-motion: reduce) { .project-cover-motion, .project-reel { display: none; } }
+@media (prefers-reduced-motion: reduce) { .project-cover-motion, .project-reel, .project-reel-toggle { display: none; } }
+.project[data-case-url] { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-art--image { transform: perspective(var(--project-tilt-perspective)) rotateX(var(--project-tilt-x, 0deg)) rotateY(var(--project-tilt-y, 0deg)); }
+  .project-art > .project-cover { transition: transform var(--duration-slow) var(--ease-out); }
+  .project[data-case-url]:hover .project-art > .project-cover { transform: scale(var(--project-hover-scale)); }
 }
 .project-meta { padding-top: var(--space-4); user-select: text; }
 .project-meta p { margin: 0; }
-.project-meta h2 { margin: 0 0 var(--space-3); }
+.project-meta h2 { max-width: none; margin: 0 0 var(--space-3); } /* title + one-line description in one heading (14.12) */
 .project-meta p:last-child { max-width: var(--content-body-max-width); color: var(--color-text-secondary); font-size: var(--font-size-body); font-weight: var(--font-weight-regular); line-height: var(--line-height-body); }
+.how { max-width: var(--content-body-max-width); margin-top: var(--space-20); }
+.how h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-card-title); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); }
+.how p { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); line-height: var(--line-height-body); }
 .project--lavender .project-art { background: var(--color-project-base); }
 .project--paper .project-art { background: var(--gradient-project-paper); }
 .project--ink .project-art { background: var(--gradient-project-ink); }
-:root[data-theme="dark"] .project-art:not(.project-art--image) { filter: saturate(.88) brightness(.78); }
+:root[data-theme="dark"] .project-art:not(.project-art--image), .ds-theme-dark .project-art:not(.project-art--image) { filter: saturate(.88) brightness(.78); }
 .project-status { position: absolute; z-index: 1; top: var(--space-4); left: var(--space-4); padding: var(--space-2) var(--space-4); border: var(--border-width) solid var(--color-hairline); border-radius: var(--radius-pill); background: var(--color-surface-page); color: var(--color-text-primary); font-size: var(--font-size-label); line-height: var(--line-height-button); }
 
 .case-detail { display: grid; width: 100%; max-width: var(--layout-max-width); min-height: 100vh; margin: 0 auto; padding: var(--space-8) var(--layout-page-gutter) var(--space-30); grid-template-columns: minmax(0, 1fr); }
@@ -249,9 +254,10 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
 @media (max-width: 780px) {
   .layout { display: block; padding: 0; }
   .project:first-child .project-art:not(.project-art--wide) { height: auto; }
-  .profile { position: relative; height: auto; min-height: 640px; padding: var(--space-6) var(--layout-mobile-gutter); }
-  .profile-copy { margin-top: var(--space-8); }
-  .contact { margin-top: var(--space-6); }
+  .profile { padding: var(--space-6) var(--layout-mobile-gutter); }
+  .profile-copy { gap: var(--space-6); }
+  .profile-nav { right: var(--layout-mobile-gutter); max-width: 62%; gap: var(--space-2) var(--space-4); }
+  .profile-top { left: var(--layout-mobile-gutter); }
   .work { padding: var(--space-6) var(--layout-mobile-gutter) var(--space-12); }
   .case-detail { padding: var(--space-6) var(--layout-mobile-gutter) var(--space-16); }
   /* Телефон в хиро чуть крупнее, чем по высоте экрана: на мобильном колонка одна. */
@@ -288,13 +294,9 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
   .reveal-ready .project.is-revealed .project-meta { animation: feed-enter var(--duration-reveal) var(--ease-reveal) var(--reveal-stagger) both; }
 
   .reveal-ready .profile-top,
-  .reveal-ready .profile-copy > *,
+  .reveal-ready .profile h1,
   .reveal-ready .profile-footer { animation: case-enter var(--duration-reveal) var(--ease-reveal) both; }
-  .reveal-ready .profile-copy > :nth-child(1) { animation-delay: var(--reveal-stagger); }
-  .reveal-ready .profile-copy > :nth-child(2) { animation-delay: calc(var(--reveal-stagger) * 2); }
-  .reveal-ready .profile-copy > :nth-child(3) { animation-delay: calc(var(--reveal-stagger) * 3); }
-  .reveal-ready .profile-copy > :nth-child(4),
-  .reveal-ready .profile-footer { animation-delay: calc(var(--reveal-stagger) * 4); }
+  .reveal-ready .profile h1 { animation-delay: var(--reveal-stagger); }
   .reveal-ready .profile :focus-within,
   .reveal-ready .profile :focus,
   .reveal-ready .project:focus-within { animation: none; opacity: 1; transform: none; }
@@ -306,8 +308,6 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
   .reveal-ready .project.is-revealed .is-entered { animation: none; opacity: 1; transform: none; }
 
 
-  /* Cover drifts against the scroll. The scale hides the edges the shift exposes. */
-  .project-art--image .project-cover { transform: translate3d(0, var(--cover-shift, 0px), 0) scale(var(--parallax-cover-scale)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,6 +12,8 @@
   /* Color */
   --color-text-primary: #000;
   --color-text-secondary: #6c6c70;
+  --color-hairline-soft: color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  --color-text-muted: color-mix(in srgb, var(--color-text-primary) 62%, var(--color-surface-page));
   --color-surface-page: #f5f3ef;
   --color-focus: #4058cf;
   --color-hairline: color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
@@ -33,6 +35,7 @@
   /* marks drawn over video (the reel bar on a motion cover): white in both themes */
   --color-on-media: #fff;
   --color-on-media-track: color-mix(in srgb, var(--color-on-media) 28%, transparent);
+  --color-on-media-scrim: rgb(0 0 0 / .55);   /* shade under controls laid over a video, so a light frame keeps them readable */
   --gradient-project-ink: linear-gradient(136deg, #13151c 0%, #263660 28%, #5c4d80 56%, #ad7788 78%, #d1ad99 100%);
 
   /* Typography */
@@ -43,6 +46,7 @@
   --text-sm: 14px;
   --text-md: 16px;
   --text-lg: 18px;
+  --text-xl: clamp(22px, 2vw, 26px);
   --text-2xl: clamp(28px, 2.6vw, 34px);
   --text-2-5xl: clamp(28px, 3vw, 45px);
   --text-3xl: clamp(36px, 3.8vw, 58px);
@@ -55,6 +59,7 @@
   --font-size-button: var(--text-lg);
   --line-height-button: 1.1;
   --font-size-profile-name: var(--text-lg);
+  --font-size-lead: var(--text-xl);
   --font-size-card-title: var(--text-2xl);
   --font-size-faq-question: var(--text-lg);
   --font-size-case-h3: var(--text-2-5xl);
@@ -84,6 +89,7 @@
 
   /* Layout */
   --layout-max-width: 1280px;
+  --layout-home-width: calc(720px + 2 * var(--layout-page-gutter));
   --layout-columns: minmax(0, 4fr) minmax(0, 6fr);
   --layout-column-gap: var(--space-20);
   --layout-page-gutter: clamp(30px, 5vw, 76px);
@@ -96,6 +102,7 @@
   --layout-cv-label-width: 132px;
   --layout-cv-print-margin: 11mm 15mm;
   --content-body-max-width: 420px;
+  --content-lead-max-width: 760px;
   --contact-dialog-width: 328px;
   --contact-dialog-padding: 20px;
   --contact-close-size: 36px;
@@ -103,8 +110,9 @@
   --contact-check-path-length: 24;
   --contact-copy-confirm-duration: 1800ms;
   --case-heading-max-width: 520px;
-  --avatar-width: clamp(156px, 14vw, 190px);
+  --avatar-width: clamp(84px, 6.5vw, 104px);
   --avatar-height: var(--avatar-width);
+  --project-hover-scale: 1.03;
   --project-stack-gap: var(--space-30);
   --case-grid-gap: var(--space-6);
   --case-heading-gap: var(--space-6);
@@ -237,6 +245,16 @@
   --project-reel-bar-active: 5px;
   --project-reel-hit: var(--space-6);
   --project-reel-inset: var(--space-6);
+  --project-reel-toggle: var(--space-6);   /* play/pause left of the bar: 24 px hit, 16 px icon */
+  --project-reel-scrim: 96px;   /* height of the shade under the reel bar */
+}
+
+/* The 1px optical shift is tuned for ABC Areal. Without it (the font is private, so previews fall back to the system sans) the label already sits centred: script.js sets this class when the font did not load. */
+:root.no-brand-font { --control-label-optical-shift: 0px; }
+/* Where the browser can trim the line box to the cap height, the label centres by its capitals in any font, so no hand shift is needed (14.12: the fallback font still sat ~2px low). */
+@supports (text-box: trim-both cap alphabetic) {
+  :root { --control-label-optical-shift: 0px; }
+  .ds-flow-label { text-box: trim-both cap alphabetic; }
 }
 
 :root[data-theme="dark"], .ds-theme-dark {
@@ -266,6 +284,9 @@ a { color: inherit; }
 .ds-heading-3 { margin: 0; font-size: var(--font-size-case-h3); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-case); line-height: var(--line-height-heading); }
 .ds-body { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); font-weight: var(--font-weight-regular); line-height: var(--line-height-body); }
 .ds-label { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-label); font-weight: var(--font-weight-regular); line-height: var(--line-height-body); }
+/* Tag: a discipline or fact as an outlined pill (case pages, home cards). 14.12 */
+.ds-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.ds-tag { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); border: var(--border-width) solid var(--color-hairline); border-radius: var(--radius-pill); color: var(--color-text-secondary); font-size: var(--font-size-label); line-height: var(--line-height-body); white-space: nowrap; }
 
 /* Screenshot gallery. Native scrolling is the no-JS and reduced-motion fallback. */
 .ds-screen-gallery { position: relative; }

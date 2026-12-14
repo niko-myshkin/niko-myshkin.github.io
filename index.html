@@ -1,13 +1,13 @@
 <!doctype html>
-<html class="portfolio-page" lang="en" data-theme="dark">
+<html class="portfolio-page ds-theme-dark" lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Nikolai Myshkin is a product designer building AI-native products through product research, UX, visual design, and code." />
+    <meta name="description" content="Hi, I’m Niko. Designer building AI-native products. My work spans product research, UX, visual design, and AI prototyping. I use AI to explore ideas, prototype faster, and turn concepts into working products." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://niko-myshkin.github.io/" />
-    <meta property="og:title" content="Nikolai Myshkin · Product designer" />
-    <meta property="og:description" content="Product designer building AI-native products: research, UX, visual design and code." />
+    <meta property="og:title" content="Nikolai Myshkin · Designer building AI-native products" />
+    <meta property="og:description" content="Designer building AI-native products: product research, UX, visual design and AI prototyping. I use AI to explore ideas and prototype faster." />
     <meta property="og:image" content="https://niko-myshkin.github.io/og-image.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -15,25 +15,30 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <title>Nikolai Myshkin | Product designer building AI-native products</title>
-    <link rel="stylesheet" href="design-system.css?v=20261115-1" />
-    <link rel="stylesheet" href="styles.css?v=20261115-1" />
-    <script src="script.js?v=20261115-1" defer></script>
+    <title>Nikolai Myshkin | Designer building AI-native products</title>
+    <link rel="stylesheet" href="design-system.css?v=20261208-1" />
+    <link rel="stylesheet" href="styles.css?v=20261208-1" />
+    <script src="script.js?v=20261208-1" defer></script>
   </head>
   <body>
     <main class="layout">
-      <aside class="profile" aria-label="About Nikolai Myshkin">
+      <header class="profile" aria-label="About Nikolai Myshkin">
+        <nav class="profile-nav" aria-label="Site">
+          <a class="ds-link" href="#work">Work</a>
+          <a class="ds-link" href="nikolai-myshkin-cv.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="ds-link" href="https://www.linkedin.com/in/nikolai-myshkin/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="ds-link" href="mailto:holadosli@gmail.com">Email</a>
+          <a class="ds-link" href="https://t.me/nicol_ds" target="_blank" rel="noopener">Telegram</a>
+        </nav>
         <div class="profile-top">
           <div class="profile-identity">
             <a class="monogram monogram--halo" href="#top" aria-label="Back to top">
               <img class="avatar" src="avatar-orange-soft.webp" alt="" width="512" height="512" decoding="async" />
             </a>
-            <p class="profile-name">Nikolai Myshkin</p>
           </div>
         </div>
         <div class="profile-copy">
-          <h1>Product designer<br />building AI-native products.</h1>
-          <p class="intro">My work spans product research, UX, visual design, and code. I use AI to explore ideas, prototype faster, and turn concepts into working products.</p>
+          <h1>Hi, I’m Niko. Designer building AI-native products. My work spans product research, UX, visual design, and AI prototyping. I use AI to explore ideas, prototype faster, and turn concepts into working products.</h1>
           <button class="ds-button ds-button--pill ds-button--flow contact" type="button" data-contact-open>
             <svg class="ds-flow-arrow ds-flow-arrow--in" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             <span class="ds-flow-label">Get in touch</span>
@@ -41,34 +46,42 @@
             <svg class="ds-flow-arrow ds-flow-arrow--out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </button>
         </div>
-      </aside>
+      </header>
 
-      <section class="work" aria-label="Projects">
+      <section class="work" id="work" aria-label="Projects">
         <div class="project-list">
           <article class="project project--lavender" data-case-url="https://niko-myshkin.github.io/refkit/" data-case-target="_blank">
             <div class="project-art project-art--image project-art--wide" aria-hidden="true">
-              <img class="project-cover" src="case-refkit-cover.webp?v=20261115-1" alt="" width="1920" height="1080" decoding="async" />
+              <img class="project-cover" src="case-refkit-cover.webp?v=20261214-3" alt="" width="1920" height="1080" decoding="async" />
+              <video class="project-cover project-cover-motion" data-src="case-refkit-motion.mp4?v=20261214-1" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <button class="project-reel-toggle" type="button" tabindex="-1" aria-label="Pause"><svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"/></svg></button>
+              <div class="project-reel" aria-hidden="true"><span class="project-reel-fill"></span></div>
             </div>
-            <div class="project-meta"><h2>Refkit</h2><p>A library and canvas for your coding agent. Open&nbsp;source, runs on your Mac.</p></div>
+            <div class="project-meta"><h2>Refkit: A library and canvas for your&nbsp;agents</h2><ul class="ds-tags project-tags"><li class="ds-tag">Product design</li><li class="ds-tag">Interaction &amp; motion</li><li class="ds-tag">Brand</li><li class="ds-tag">AI prototyping</li></ul></div>
           </article>
 
           <article class="project project--lavender" data-case-url="case-atlas.html">
             <div class="project-art project-art--image" aria-hidden="true">
               <img class="project-cover" src="case-1-cover-hand-sao-paulo.webp" alt="" width="1448" height="1086" decoding="async" />
               <video class="project-cover project-cover-motion" data-src="case-1-cover-motion.mp4" width="1200" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <button class="project-reel-toggle" type="button" tabindex="-1" aria-label="Pause"><svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"/></svg></button>
               <div class="project-reel" aria-hidden="true"><span class="project-reel-fill"></span></div>
             </div>
-            <div class="project-meta"><h2>Atlas</h2><p>A music time machine: the globe sets the place, the dial sets the era, and one tap sets both.</p></div>
+            <div class="project-meta"><h2>Atlas: A music time&nbsp;machine</h2><ul class="ds-tags project-tags"><li class="ds-tag">Product design</li><li class="ds-tag">Interaction &amp; motion</li><li class="ds-tag">AI prototyping</li></ul></div>
           </article>
 
           <article class="project project--lavender project--static" id="scout">
             <div class="project-art project-art--image" aria-hidden="true">
               <img class="project-cover" src="case-scout-cover.webp" alt="" width="1448" height="1086" decoding="async" />
-              <span class="project-status">Coming soon</span>
+              <span class="project-status">In progress</span>
             </div>
-            <div class="project-meta"><h2>Scout</h2><p>A job feed that scores every role against your profile. An agent writes the cover letter.</p></div>
+            <div class="project-meta"><h2>Scout: An AI assistant for the job&nbsp;hunt</h2><ul class="ds-tags project-tags"><li class="ds-tag">Product design</li><li class="ds-tag">AI prototyping</li></ul></div>
           </article>
         </div>
+        <section class="how" aria-labelledby="how-title">
+          <h2 id="how-title">How I work</h2>
+          <p>I set the problem and the hypothesis myself, design the UX and UI, and build the prototype with Claude Code and Codex. I say plainly which part is a prototype and which is a product.</p>
+        </section>
       </section>
     </main>
 

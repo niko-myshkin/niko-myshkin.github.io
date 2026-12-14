@@ -1,4 +1,4 @@
-document.querySelectorAll('.profile-footer-link[aria-disabled="true"]').forEach((link) => {
+document.querySelectorAll('.profile-footer-link[aria-disabled="true"], .profile-nav [aria-disabled="true"]').forEach((link) => {
   link.addEventListener("click", (event) => event.preventDefault());
 });
 
@@ -61,6 +61,8 @@ if (contactDialog) {
 }
 
 const rootStyles = getComputedStyle(document.documentElement);
+// The brand font lives only in the private repo; where it does not load (previews) the controls drop their Areal-tuned optical shift.
+document.fonts?.ready.then(() => { if (!document.fonts.check("16px \"ABC Areal\"")) document.documentElement.classList.add("no-brand-font"); });
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");const desktopProjects = window.matchMedia("(min-width: 781px)");
 const precisePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
@@ -217,6 +219,11 @@ if (projects.length) {
       art.setAttribute("role", "link");
       art.setAttribute("aria-label", `Open ${project.querySelector("h2")?.textContent || "case study"}`);
       art.addEventListener("click", () => openProject(project));
+      // The whole card is one link area: title, text and image (14.12: no View button, no underline). Real links inside navigate on their own.
+      project.addEventListener("click", (event) => {
+        if (art.contains(event.target) || event.target.closest("a")) return;
+        openProject(project);
+      });
       art.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -256,7 +263,7 @@ if (projects.length) {
         const fade = parseFloat(getComputedStyle(reel).transitionDuration) * 1000 || 0;
         setTimeout(() => { if (!hovering) reel.pause(); }, fade);
       };
-      art.addEventListener("pointerenter", (event) => {
+      project.addEventListener("pointerenter", (event) => {
         if (!precisePointer.matches || reducedMotion.matches || event.pointerType === "touch") return;
         hovering = true;
         if (!reel.src) reel.src = reel.dataset.src;
@@ -265,7 +272,7 @@ if (projects.length) {
         if (!frame) track();
         reel.play().then(() => { if (hovering) art.classList.add("is-playing"); else reel.pause(); }).catch(() => {});
       });
-      art.addEventListener("pointerleave", () => { if (!scrubbing) leave(); });
+      project.addEventListener("pointerleave", () => { if (!scrubbing) leave(); });
       const seek = (event) => {
         const rect = bar.getBoundingClientRect();
         const at = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
@@ -284,11 +291,23 @@ if (projects.length) {
         if (!scrubbing) return;
         scrubbing = false;
         bar.classList.remove("is-scrubbing");
-        if (art.matches(":hover")) reel.play().catch(() => {}); else leave();
+        if (!project.matches(":hover")) leave();
+        else if (!art.classList.contains("is-paused")) reel.play().catch(() => {});
       };
       bar.addEventListener("pointerup", release);
       bar.addEventListener("pointercancel", release);
       bar.addEventListener("click", (event) => event.stopPropagation());   // the bar scrubs, it does not open the case
+      // Play/pause left of the bar (14.12). A pause holds while the pointer stays; a new hover starts over.
+      const toggle = art.querySelector(".project-reel-toggle");
+      if (toggle) {
+        const show = () => { const paused = reel.paused && !scrubbing; art.classList.toggle("is-paused", paused); toggle.setAttribute("aria-label", paused ? "Play" : "Pause"); };
+        reel.addEventListener("play", show);
+        reel.addEventListener("pause", show);
+        toggle.addEventListener("click", (event) => {
+          event.stopPropagation();   // the toggle plays and pauses, it does not open the case
+          if (reel.paused) reel.play().catch(() => {}); else reel.pause();
+        });
+      }
     }
   });
 
