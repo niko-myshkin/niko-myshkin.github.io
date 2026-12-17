@@ -1,6 +1,7 @@
 .layout { display: block; width: 100%; max-width: var(--layout-home-width); min-height: 100vh; margin: 0 auto; padding: 0 var(--layout-page-gutter); }
 
-.profile { position: relative; display: flex; min-height: 100svh; flex-direction: column; justify-content: center; padding: var(--space-30) 0 var(--space-4); }
+/* Первый экран без кнопки: текст сразу под шапкой, до первого проекта тот же шаг, что между проектами (владелец 2026-12-17). */
+.profile { position: relative; display: flex; flex-direction: column; padding: calc(var(--space-2) + var(--avatar-height) + var(--project-stack-gap)) 0 var(--project-stack-gap); } /* сверху: от аватарки до текста тот же шаг, что между секциями */
 .profile-nav { position: absolute; top: var(--space-4); right: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2) var(--space-6); }
 .profile-nav .ds-link { color: var(--color-text-muted); }
 .profile-nav .ds-link:hover, .profile-nav .ds-link:focus-visible { color: var(--color-text-primary); }
@@ -19,7 +20,7 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
 .profile-footer { width: 100%; margin-top: auto; padding-top: var(--space-8); }
 .profile-footer-links { display: grid; width: 100%; grid-template-columns: repeat(6, max-content); justify-content: space-between; }
 
-.work { min-width: 0; padding: 0 0 var(--feed-end-space, var(--space-8)); } /* --feed-end-space: script.js, just enough for the last card to settle at the top */
+.work { min-width: 0; } /* Запас под лентой (--feed-end-space из script.js) больше не нужен: ниже идут How I work и призыв, последней карточке есть куда доехать (2026-12-17). */
 .project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--project-stack-gap); }
 .project { min-width: 0; width: 100%; scroll-margin-top: var(--space-8); }
 .project-art { position: relative; display: grid; width: 100%; overflow: hidden; place-items: center; border-radius: var(--radius-screen); user-select: none; }
@@ -53,7 +54,7 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
 .project-meta p { margin: 0; }
 .project-meta h2 { max-width: none; margin: 0 0 var(--space-3); } /* title + one-line description in one heading (14.12) */
 .project-meta p:last-child { max-width: var(--content-body-max-width); color: var(--color-text-secondary); font-size: var(--font-size-body); font-weight: var(--font-weight-regular); line-height: var(--line-height-body); }
-.how { max-width: var(--content-body-max-width); margin-top: var(--space-20); }
+.how { max-width: var(--content-body-max-width); margin-top: var(--project-stack-gap); }
 .how h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-card-title); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); }
 .how p { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); line-height: var(--line-height-body); }
 .project--lavender .project-art { background: var(--color-project-base); }
@@ -111,6 +112,8 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
 .case-screen-ribbon { width: calc(100% + 2 * var(--layout-page-gutter)); margin-top: var(--case-section-gap); margin-left: calc(-1 * var(--layout-page-gutter)); }
 .case-contact h2, .case-contact .case-cta { margin-inline: auto; }
 .case-contact .case-return { display: flex; justify-content: center; max-width: none; margin: var(--space-20) auto 0; }
+/* На главной под призывом нет ссылки «← Back», и кнопка липла к низу окна: тот же воздух, что у Back в кейсе. */
+.home-contact { margin-top: var(--project-stack-gap); padding-bottom: var(--space-20); }
 /* A single phone frame is a tall object: at full column width it dwarfs the page.
    Inside a grid it fills its cell, so the cap applies only to standalone figures. */
 .case-detail-media.ds-figure .ds-screen { max-width: 380px; margin-inline: auto; }
@@ -254,11 +257,11 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
 @media (max-width: 780px) {
   .layout { display: block; padding: 0; }
   .project:first-child .project-art:not(.project-art--wide) { height: auto; }
-  .profile { padding: var(--space-6) var(--layout-mobile-gutter); }
+  .profile { padding: calc(var(--space-2) + var(--avatar-height) + var(--project-stack-gap)) var(--layout-mobile-gutter) var(--project-stack-gap); }
   .profile-copy { gap: var(--space-6); }
   .profile-nav { right: var(--layout-mobile-gutter); max-width: 62%; gap: var(--space-2) var(--space-4); }
   .profile-top { left: var(--layout-mobile-gutter); }
-  .work { padding: var(--space-6) var(--layout-mobile-gutter) var(--space-12); }
+  .work { padding: 0 var(--layout-mobile-gutter); }
   .case-detail { padding: var(--space-6) var(--layout-mobile-gutter) var(--space-16); }
   /* Телефон в хиро чуть крупнее, чем по высоте экрана: на мобильном колонка одна. */
   .case-hero { --case-phone-width: calc(100vw - 4 * var(--layout-mobile-gutter)); grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
