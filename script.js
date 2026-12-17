@@ -403,6 +403,8 @@ if (projects.length) {
       const projectTop = project.getBoundingClientRect().top + window.scrollY;
       return Math.min(maxScroll, Math.max(0, projectTop - topOffset));
     });
+    /* Верх и самый низ страницы тоже точки остановки: иначе доводка возвращала к Scout и призыв в конце было не докрутить (2026-12-17). */
+    targets.push(0, maxScroll);
     const nearestTarget = targets.reduce((nearest, target) => (
       Math.abs(target - window.scrollY) < Math.abs(nearest - window.scrollY) ? target : nearest
     ), targets[0]);
