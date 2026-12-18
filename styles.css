@@ -26,25 +26,19 @@ h1 { max-width: var(--content-heading-max-width); margin: 0; color: var(--color-
 .project-art { position: relative; display: grid; width: 100%; overflow: hidden; place-items: center; border-radius: var(--radius-screen); user-select: none; }
 .project[data-case-url] .project-art { cursor: pointer; }
 .project-cover { display: block; width: 100%; height: auto; }
-/* A motion cover (Atlas): the reel over the photo, faded in while the pointer is on the card. */
+/* A motion cover: the reel over the photo, faded in once it plays (it plays while the card is on screen). */
 .project-cover-motion { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
 .project-art.is-playing .project-cover-motion { opacity: 1; }
-/* Its reel bar: shows where the loop is, and drags to scrub (the bar's own area does not open the case). */
-.project-reel { z-index: 2; position: absolute; right: var(--project-reel-inset); bottom: 0; left: calc(var(--project-reel-inset) + var(--project-reel-toggle) + var(--space-2)); display: flex; height: var(--project-reel-hit); align-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
-.project-art.is-playing .project-reel, .project-art.is-playing .project-reel-toggle { opacity: 1; pointer-events: auto; }
-/* Play/pause left of the bar (14.12): same white as the fill, shows the action, not the state. */
-.project-reel-toggle { z-index: 2; position: absolute; bottom: 0; left: var(--project-reel-inset); display: grid; width: var(--project-reel-toggle); height: var(--project-reel-hit); padding: 0; place-items: center; border: 0; background: none; color: var(--color-on-media); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
+.project-art.is-playing .project-reel-toggle { opacity: 1; pointer-events: auto; }
+/* The toggle sits as far from the bottom edge as from the left (17.12). The scrub bar is gone (18.12): a preview is a teaser, not a player. */
+.project-reel-toggle { z-index: 2; position: absolute; bottom: var(--project-reel-inset); left: var(--project-reel-inset); display: grid; width: var(--project-reel-toggle); height: var(--project-reel-hit); padding: 0; place-items: center; border: 0; background: none; color: var(--color-on-media); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
 .project-reel-toggle svg { width: 16px; height: 16px; }
-/* Shade under the bar and toggle (14.12): fades in with them, so a light frame does not swallow the white controls. */
+/* Shade under the toggle (14.12): fades in with them, so a light frame does not swallow the white controls. */
 .project-art::after { z-index: 1; position: absolute; right: 0; bottom: 0; left: 0; height: var(--project-reel-scrim); background: linear-gradient(to top, var(--color-on-media-scrim), transparent); content: ""; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) var(--ease-standard); }
 .project-art.is-playing::after { opacity: 1; }
 .project-reel-toggle .icon-play, .project-art.is-paused .project-reel-toggle .icon-pause { display: none; }
 .project-art.is-paused .project-reel-toggle .icon-play { display: block; }
-.project-reel::before, .project-reel-fill { height: var(--project-reel-bar); border-radius: var(--radius-pill); transition: height var(--duration-normal) var(--ease-standard); }
-.project-reel::before { position: absolute; right: 0; left: 0; background: var(--color-on-media-track); content: ""; }
-.project-reel-fill { position: relative; width: calc(var(--reel-progress, 0) * 100%); min-width: var(--project-reel-bar); background: var(--color-on-media); }   /* width, not scaleX: a scale flattens the round end */
-.project-reel:hover::before, .project-reel:hover .project-reel-fill, .project-reel.is-scrubbing::before, .project-reel.is-scrubbing .project-reel-fill { height: var(--project-reel-bar-active); }
-@media (prefers-reduced-motion: reduce) { .project-cover-motion, .project-reel, .project-reel-toggle { display: none; } }
+@media (prefers-reduced-motion: reduce) { .project-cover-motion, .project-reel-toggle { display: none; } }
 .project[data-case-url] { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-art > .project-cover { transition: transform var(--duration-slow) var(--ease-out); }

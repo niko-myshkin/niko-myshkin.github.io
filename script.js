@@ -245,67 +245,31 @@ if (projects.length) {
         art.style.removeProperty("--project-tilt-y");
       });
     }
-    // Motion cover: the reel loads on the first hover (not with the page), plays from the start
-    // and fades in once it really plays; on leave it fades out and stops. Touch and reduced
-    // motion keep the photo. Its bar follows the loop and drags to scrub.
+    // Motion cover (18.12): plays by itself, muted and looped, while the card is on screen, and stops
+    // when it leaves (the usual pattern for a few big cards; hover-only never played on phones).
+    // The reel loads only when the card comes close. A pause by the button holds until the button
+    // plays it again. Reduced motion keeps the photo.
     const reel = art?.querySelector(".project-cover-motion");
-    const bar = art?.querySelector(".project-reel");
-    if (reel && bar) {
-      let hovering = false, scrubbing = false, frame = 0;
-      const track = () => {
-        if (reel.duration) bar.style.setProperty("--reel-progress", (reel.currentTime / reel.duration).toFixed(4));
-        frame = hovering ? requestAnimationFrame(track) : 0;
-      };
-      const leave = () => {
-        hovering = false;
-        art.classList.remove("is-playing");
-        // stop once it has faded (a timer, not transitionend: that one can go missing)
-        const fade = parseFloat(getComputedStyle(reel).transitionDuration) * 1000 || 0;
-        setTimeout(() => { if (!hovering) reel.pause(); }, fade);
-      };
-      project.addEventListener("pointerenter", (event) => {
-        if (!precisePointer.matches || reducedMotion.matches || event.pointerType === "touch") return;
-        hovering = true;
+    if (reel && "IntersectionObserver" in window && !reducedMotion.matches) {
+      let inView = false, userPaused = false;
+      const play = () => {
         if (!reel.src) reel.src = reel.dataset.src;
-        reel.currentTime = 0;
-        bar.style.setProperty("--reel-progress", 0);
-        if (!frame) track();
-        reel.play().then(() => { if (hovering) art.classList.add("is-playing"); else reel.pause(); }).catch(() => {});
-      });
-      project.addEventListener("pointerleave", () => { if (!scrubbing) leave(); });
-      const seek = (event) => {
-        const rect = bar.getBoundingClientRect();
-        const at = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-        if (reel.duration) reel.currentTime = at * reel.duration;
+        reel.play().then(() => { if (inView && !userPaused) art.classList.add("is-playing"); else reel.pause(); }).catch(() => {});
       };
-      bar.addEventListener("pointerdown", (event) => {
-        event.stopPropagation();
-        scrubbing = true;
-        bar.classList.add("is-scrubbing");
-        bar.setPointerCapture(event.pointerId);
-        reel.pause();
-        seek(event);
-      });
-      bar.addEventListener("pointermove", (event) => { if (scrubbing) seek(event); });
-      const release = () => {
-        if (!scrubbing) return;
-        scrubbing = false;
-        bar.classList.remove("is-scrubbing");
-        if (!project.matches(":hover")) leave();
-        else if (!art.classList.contains("is-paused")) reel.play().catch(() => {});
-      };
-      bar.addEventListener("pointerup", release);
-      bar.addEventListener("pointercancel", release);
-      bar.addEventListener("click", (event) => event.stopPropagation());   // the bar scrubs, it does not open the case
-      // Play/pause left of the bar (14.12). A pause holds while the pointer stays; a new hover starts over.
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && !userPaused) play();
+        else if (!inView) reel.pause();
+      }, { threshold: 0.4 }).observe(art);
       const toggle = art.querySelector(".project-reel-toggle");
       if (toggle) {
-        const show = () => { const paused = reel.paused && !scrubbing; art.classList.toggle("is-paused", paused); toggle.setAttribute("aria-label", paused ? "Play" : "Pause"); };
+        const show = () => { const paused = reel.paused; art.classList.toggle("is-paused", paused); toggle.setAttribute("aria-label", paused ? "Play" : "Pause"); };
         reel.addEventListener("play", show);
         reel.addEventListener("pause", show);
         toggle.addEventListener("click", (event) => {
           event.stopPropagation();   // the toggle plays and pauses, it does not open the case
-          if (reel.paused) reel.play().catch(() => {}); else reel.pause();
+          userPaused = !reel.paused;
+          if (userPaused) reel.pause(); else play();
         });
       }
     }
